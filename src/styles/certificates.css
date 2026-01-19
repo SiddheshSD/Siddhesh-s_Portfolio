@@ -1,0 +1,71 @@
+.certificates {
+    background-color: var(--bg-secondary);
+    overflow: hidden;
+}
+
+.certificates-track {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    padding: 20px 5px;
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE/Edge */
+    cursor: grab;
+}
+
+.certificates-track::-webkit-scrollbar {
+    display: none;
+}
+
+.certificate-card {
+    min-width: 300px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease;
+    background: var(--glass-bg);
+}
+
+.certificate-card:hover {
+    transform: rotate(-2deg) scale(1.02);
+    border-color: var(--accent-cyan);
+}
+
+.cert-icon {
+    font-size: 3rem;
+    color: var(--accent-cyan);
+    margin-bottom: 20px;
+}
+
+.hobbies {
+    background-color: var(--bg-color);
+}
+
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.hobby-card {
+    text-align: center;
+    padding: 30px;
+}
+
+.hobby-icon {
+    font-size: 2.5rem;
+    color: var(--accent-purple);
+    margin-bottom: 15px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.hobby-card:hover .hobby-icon {
+    transform: scale(1.2) rotate(10deg);
+}
