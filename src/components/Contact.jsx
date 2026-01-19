@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaEnvelope, FaTwitter } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaTwitter, FaInstagram } from 'react-icons/fa';
+import { AiFillInstagram } from "react-icons/ai";
 import '../styles/contact.css';
 
 const Contact = () => {
@@ -84,10 +85,10 @@ const Contact = () => {
                         transition={{ delay: 0.2 }}
                         className="social-links"
                     >
-                        <a href="#" className="social-btn"><FaGithub /></a>
-                        <a href="#" className="social-btn"><FaLinkedin /></a>
-                        <a href="#" className="social-btn"><FaTwitter /></a>
-                        <a href="mailto:email@example.com" className="social-btn"><FaEnvelope /></a>
+                        <a href="https://github.com/SiddheshSD" className="social-btn"><FaGithub /></a>
+                        <a href="https://www.linkedin.com/in/siddhesh-dicholkar/" className="social-btn"><FaLinkedin /></a>
+                        <a href="https://instagram.com/siddhesh_005" className="social-btn"><AiFillInstagram /></a>
+                        <a href="mailto:siddheshdicholkar2005@gmail.com" className="social-btn"><FaEnvelope /></a>
                     </motion.div>
                 </div>
             </div>

@@ -5,32 +5,73 @@ import '../styles/projects.css';
 
 const projects = [
     {
-        title: "AI Task Manager",
-        description: "An intelligent task management application that uses NLP to categorize and prioritize tasks automatically.",
-        tech: ["React", "Node.js", "OpenAI API", "MongoDB"],
-        image: "linear-gradient(135deg, #1a1c2c 0%, #4a192c 100%)", // Placeholder gradient
-        github: "#",
-        demo: "#"
-    },
-    {
-        title: "E-Commerce Dashboard",
-        description: "A comprehensive dashboard for managing products, orders, and analytics with real-time data visualization.",
-        tech: ["Next.js", "TypeScript", "Prisma", "Chart.js"],
+        title: "ABAMS",
+        description: "AI Based Academic Monitoring System",
+        tech: ["Python", "Node.js", "MongoDB", "React.js", "Hugging Face", "Socket.io"],
         image: "linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)",
-        github: "#",
-        demo: "#"
+        github: "https://github.com/SiddheshSD/ABAMS",
+        category: "In Progress"
     },
     {
-        title: "Social Media App",
-        description: "A full-featured social platform with real-time messaging, notifications, and media sharing capabilities.",
-        tech: ["React Native", "Firebase", "Redux"],
-        image: "linear-gradient(135deg, #12c2e9 0%, #c471ed 50%, #f64f59 100%)",
-        github: "#",
-        demo: "#"
+        title: "EDITH AI Assistant",
+        description: "An AI assistant that can help you with your daily tasks.",
+        tech: ["Python", "Ollama", "TTS", "STT", "Hugging Face", "Socket.io"],
+        image: "linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)",
+        github: "https://github.com/SiddheshSD/EDITH_AI_ASSISTANT",
+        category: "In Progress"
+    },
+    {
+        title: "AssignHub",
+        description: "An mobile application for managing assignments for collage/school students.",
+        tech: ["ExpoGo", "JavaScript", "Expo"],
+        image: "linear-gradient(135deg, #1a1c2c 0%, #4a192c 100%)",
+        github: "https://github.com/SiddheshSD/Assignment_Manager",
+        category: "Big Projects"
+    },
+    {
+        title: "Hand Gesture Control",
+        description: "A PC software that can control your device using hand gestures.",
+        tech: ["Python", "OpenCV", "MediaPipe", "PyAutoGUI"],
+        image: "linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)",
+        github: "https://github.com/SiddheshSD/GestureControl_python",
+        category: "Big Projects"
+    },
+    {
+        title: "3D PacMan Game",
+        description: "A 3D PacMan game using Unity.",
+        tech: ["UnityHub", "C#", "Unity"],
+        image: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+        github: "https://github.com/SiddheshSD/3D_PacMan_Unity",
+        category: "Big Projects"
+    },
+    {
+        title: "Task Manager",
+        description: "A task manager application for managing tasks.",
+        tech: ["Next.js", "Supabase", "Stripe"],
+        image: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        github: "https://github.com/SiddheshSD/Hackathon_UI_UX",
+        demo: "https://task-manager-red-seven-87.vercel.app/",
+        category: "Beginner Projects"
+    },
+    {
+        title: "Calculator Web App",
+        description: "A calculator web application for calculating tasks.",
+        tech: ["HTML", "CSS", "JavaScript"],
+        image: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        github: "https://github.com/SiddheshSD/Calculator_Beginner_Project",
+        demo: "https://calculator-beginner-project.vercel.app/",
+        category: "Beginner Projects"
     }
 ];
 
+import { useState } from 'react';
+
 const Projects = () => {
+    const [activeTab, setActiveTab] = useState("Big Projects");
+    const tabs = ["In Progress", "Big Projects", "Beginner Projects"];
+
+    const filteredProjects = projects.filter(project => project.category === activeTab);
+
     return (
         <section id="projects" className="projects section-padding">
             <div className="container">
@@ -39,19 +80,35 @@ const Projects = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
                     className="gradient-text"
-                    style={{ display: 'block', textAlign: 'center', marginBottom: '60px', fontSize: '2.5rem' }}
+                    style={{ display: 'block', textAlign: 'center', marginBottom: '40px', fontSize: '2.5rem' }}
                 >
                     Featured Projects
                 </motion.h2>
 
-                <div className="projects-grid">
-                    {projects.map((project, index) => (
+                <div className="tabs-container">
+                    {tabs.map((tab) => (
+                        <button
+                            key={tab}
+                            className={`tab-btn ${activeTab === tab ? 'active' : ''}`}
+                            onClick={() => setActiveTab(tab)}
+                        >
+                            {tab}
+                        </button>
+                    ))}
+                </div>
+
+                <motion.div
+                    layout
+                    className="projects-grid"
+                >
+                    {filteredProjects.map((project, index) => (
                         <motion.div
+                            layout
                             key={index}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: index * 0.2 }}
-                            viewport={{ once: true }}
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.9 }}
+                            transition={{ duration: 0.3 }}
                             className="project-card glass-card"
                         >
                             <div
@@ -75,7 +132,7 @@ const Projects = () => {
                             </div>
                         </motion.div>
                     ))}
-                </div>
+                </motion.div>
             </div>
         </section>
     );

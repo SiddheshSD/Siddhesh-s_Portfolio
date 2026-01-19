@@ -5,10 +5,9 @@ import { BsGrid3X3GapFill } from "react-icons/bs";
 import '../styles/certificates.css';
 
 const certificates = [
-    { title: "Advanced React", issuer: "Meta", date: "2024" },
-    { title: "Machine Learning A-Z", issuer: "Udemy", date: "2023" },
-    { title: "AWS Cloud Practitioner", issuer: "Amazon", date: "2024" },
-    { title: "Node.js Developer", issuer: "LinkedIn", date: "2023" },
+    { title: "AIML Course", issuer: "Technook", date: "2024" },
+    { title: "Junior Cybersecurity", issuer: "Cisco", date: "2025" },
+    { title: "Ethical Hacking", issuer: "Adverk", date: "2024" },
 ];
 
 const hobbies = [
@@ -32,10 +31,8 @@ const Certificates = () => {
                         Certifications
                     </motion.h2>
 
-                    <motion.div
+                    <div
                         className="certificates-track"
-                        drag="x"
-                        dragConstraints={{ right: 0, left: -600 }} // Approximate, can be dynamic
                     >
                         {certificates.map((cert, index) => (
                             <motion.div
@@ -49,7 +46,7 @@ const Certificates = () => {
                                 <span style={{ fontSize: '0.8rem', opacity: 0.7 }}>{cert.date}</span>
                             </motion.div>
                         ))}
-                    </motion.div>
+                    </div>
                 </div>
             </section>
 
